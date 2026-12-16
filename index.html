@@ -2700,7 +2700,7 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
       <div class="card plant" aria-label="植物"><i class="ico" aria-hidden="true"></i><div id="p" class="num">0</div></div>
       <div class="card herb" aria-label="草食"><i class="ico" aria-hidden="true"></i><div id="h" class="num">0</div></div>
       <div class="card carn" aria-label="肉食"><i class="ico" aria-hidden="true"></i><div id="c" class="num">0</div></div>
-      <div class="card score"><div id="score-label" class="label">SCORE SET 1</div><div id="score" class="num">0</div></div>
+      <div class="card score"><div id="score-label" class="label">SCORE · SET 1</div><div id="score" class="num">0</div></div>
     </section>
   </div>
 
@@ -2716,15 +2716,15 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
       <div class="overlay ability-overlay" aria-live="polite">
         <div class="overlay-inner">
           <section id="selection">
-            <div class="overlay-stage">SET ABILITY</div><h2>能力を選択</h2><p class="hint">SET 1 · SET全体に働く能力を1つ選びます。</p>
+            <div class="overlay-stage">SET ABILITY</div><h2>能力を選択</h2><p class="hint">SET 1</p>
             <form id="seed-form"><label for="seed">World seed</label><div class="seed-row"><input id="seed" value="v1r-individual-363|run:1" maxlength="200" required spellcheck="false"><button type="submit">3択を表示</button></div></form>
             <div id="choices" class="choices" aria-label="SET能力の3択"></div>
           </section>
           <section id="normal-selection" hidden>
-            <div class="overlay-stage">NORMAL ABILITY</div><h2 id="normal-heading">能力を選択</h2><p id="normal-hint" class="hint">得点系1枠＋生態系2枠。選択中は時間が止まります。</p><div id="normal-choices" class="choices" aria-label="通常能力の3択"></div>
+            <div class="overlay-stage">NORMAL ABILITY</div><h2 id="normal-heading">能力を選択</h2><p id="normal-hint" class="hint">STAGE 2</p><div id="normal-choices" class="choices" aria-label="通常能力の3択"></div>
           </section>
           <section id="second-set-selection" hidden>
-            <div class="overlay-stage">SET ABILITY</div><h2>能力を選択</h2><p id="set-summary" class="hint"></p><p class="hint">SET 2 · 未取得のSET能力から1つ選びます。取得済み能力は引き継ぎます。</p><div id="second-set-choices" class="choices" aria-label="2個目のSET能力の3択"></div>
+            <div class="overlay-stage">SET ABILITY</div><h2>能力を選択</h2><p id="set-summary" class="hint" hidden></p><p class="hint">SET 2 · 取得済み能力は引き継ぎます。</p><div id="second-set-choices" class="choices" aria-label="2個目のSET能力の3択"></div>
           </section>
         </div>
         <button id="selection-return" class="selection-return" type="button" hidden>選択に戻る</button>
@@ -2753,7 +2753,7 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
     </div>
   </section>
 
-  <div id="spec-overlay" class="spec-overlay" role="dialog" aria-modal="true" aria-labelledby="spec-title" hidden><div class="spec-card"><div class="spec-head"><div><small>GUIDE / DATA / DEV</small><h2 id="spec-title">EcologicaLite</h2></div><button id="spec-close" type="button" aria-label="情報を閉じる">×</button></div><div id="spec-content" class="spec-content"></div></div></div>
+  <div id="spec-overlay" class="spec-overlay" role="dialog" aria-modal="true" aria-labelledby="spec-title" hidden><div class="spec-card"><div class="spec-head"><div><small>GUIDE / DATA / SPEC</small><h2 id="spec-title">EcologicaLite</h2></div><button id="spec-close" type="button" aria-label="情報を閉じる">×</button></div><div id="spec-content" class="spec-content"></div></div></div>
 
   <section id="active" class="runtime-hidden"><h2 id="ability-name"></h2><p id="ability-description"></p></section>
   <section id="result" class="legacy-result-panel restored-result-overlay" hidden>
@@ -2884,11 +2884,11 @@ const DEFAULT_VALUES = Object.freeze({
 });
 
 const NORMAL_ABILITIES = Object.freeze({
-  N_FEED_SCORE: {name: "摂食 SCOREアップ", kind: "score", field: "feedScore"},
-  N_BIRTH_SCORE: {name: "繁殖 SCOREアップ", kind: "score", field: "birthScore"},
-  N_SURV_SCORE: {name: "生存 SCOREアップ", kind: "score", field: "survivalScore"},
-  N_HERB_SCORE: {name: "草食系 SCOREアップ", kind: "score", field: "herbScore"},
-  N_CARN_SCORE: {name: "肉食系 SCOREアップ", kind: "score", field: "carnScore"},
+  N_FEED_SCORE: {name: "摂食得点アップ", kind: "score", field: "feedScore"},
+  N_BIRTH_SCORE: {name: "繁殖得点アップ", kind: "score", field: "birthScore"},
+  N_SURV_SCORE: {name: "生存得点アップ", kind: "score", field: "survivalScore"},
+  N_HERB_SCORE: {name: "草食系得点アップ", kind: "score", field: "herbScore"},
+  N_CARN_SCORE: {name: "肉食系得点アップ", kind: "score", field: "carnScore"},
   N_HERB_GAIN: {name: "草食摂食時HP回復+2", kind: "config", field: "herbGain"},
   N_CARN_GAIN: {name: "肉食捕食時HP回復+10", kind: "config", field: "carnGain"},
   N_HERB_CHILD: {name: "草食の子HP+10", kind: "childBonus", field: "herb"},
@@ -3886,13 +3886,13 @@ const SCORE = Object.freeze({scoreHerbFeed:1,scoreCarnPred:30,scoreHerbBirth:20,
 const DEFAULT_SEED = 'v1r-individual-363|run:1';
 const SET_TEXT = Object.freeze({
   S_STAGE_TIME:['時間延長','各SETのSTAGE 1〜6で＋1〜＋6秒。次のSETでは＋1秒から。'],
-  S_HERB_PLANT_SENSE:['植物察知','HP40%以下の草食が、半径2の最寄りの植物へ向かう。'],
-  S_HERB_DANGER_SENSE:['危険察知','HP65%以上の草食が、半径2の肉食から70%で離れる。'],
-  S_PLANT_LIFECYCLE:['植物の周期','植物は180Tで休眠、72Tで再生。自然枯死時25%で種子を散布。'],
-  S_EATEN_PLANT_DORMANCY:['被食植物の再生','食べられた植物の10%が休眠し、72T後に同じ場所で再生。'],
+  S_HERB_PLANT_SENSE:['植物察知','HP40%以下の草食が半径2の最寄りの植物へ向かう。'],
+  S_HERB_DANGER_SENSE:['危険察知','HP65%以上の草食が半径2の肉食から70%の確率で離れる。'],
+  S_PLANT_LIFECYCLE:['植物の周期','植物は180 Turnで休眠し、72 Turnで再生。自然枯死時25%で半径2に種子を散布。'],
+  S_EATEN_PLANT_DORMANCY:['被食植物の再生','食べられた植物の10%が休眠し、72 Turn後に同じ場所で再生。'],
   S_PREDATION_CORPSE:['捕食の還元','捕食された草食の20%が死体を残す。'],
   S_DOUBLE_BIRTH:['双子の誕生','草食・肉食の通常繁殖時、10%で子がもう1体生まれる。'],
-  S_CARN_HIGH_HP_SENSE:['肉食の獲物察知','HP70%以上の肉食が、半径2の最寄りの草食へ向かう。']
+  S_CARN_HIGH_HP_SENSE:['肉食の獲物察知','HP70%以上の肉食が半径2の最寄りの草食へ向かう。']
 });
 function offerAbilities(createEngine, values, seed) {
   const engine=createEngine(values),rng=engine.makeRng(seed+'|stage1-set-offers-v1'),pool=[...engine.SET_IDS];
@@ -4445,9 +4445,11 @@ const SCORE_TARGET_TEXT=Object.freeze({
 });
 function normalAbilityTip(id){
   const a=session.engine.NORMAL_ABILITIES[id],v=session.engine.values.normal[id];if(!a)return '';
-  if(a.kind==='score')return `${SCORE_TARGET_TEXT[id]}のSCOREを1積みにつき +${number(Number(v)*100)}%。最大${session.engine.values.normalStackCap}積み。`;
-  if(a.kind==='oneShot')return id==='N_BURST_HERBS'?'取得時に草食 +3。':id==='N_BURST_PLANTS'?'取得時に植物 +12。':'取得時に1回だけ適用。';
-  return `最大${session.engine.values.normalStackCap}積み。`;
+  const cap=session.engine.values.normalStackCap;
+  if(a.kind==='score')return `${SCORE_TARGET_TEXT[id]}の得点が1回の取得につき +${number(Number(v)*100)}%。最大${cap}回。`;
+  if(a.kind==='oneShot')return `取得時に${id==='N_BURST_HERBS'?'草食':'植物'}を${number(Number(v))}${id==='N_BURST_HERBS'?'体':'個'}追加。最大${cap}回。`;
+  const effects={N_HERB_GAIN:`植物摂食時のHP回復量 +${v}`,N_CARN_GAIN:`捕食時のHP回復量 +${v}`,N_HERB_CHILD:`生まれる草食の初期HP +${v}`,N_CARN_CHILD:`生まれる肉食の初期HP +${v}`,N_ACTIVITY_PLANTS:`植物1個の生成に必要な活動値 -${v}`};
+  return `${effects[id]||a.name}（1回の取得につき）。最大${cap}回。`;
 }
 function normalChoiceSummary(id){
   const a=session.engine.NORMAL_ABILITIES[id],stack=(session.state.normalStacks[id]||0)+1,cap=session.engine.values.normalStackCap;
@@ -4621,7 +4623,7 @@ function showBestScore(){
     const detail=addButton('詳細',x?()=>showRunDetail(x,`BEST #${i+1}`,'best'):()=>{});if(!x)detail.disabled=true;row.append(detail);wrap.append(row);
   }
   root.replaceChildren(wrap);
-  if(currentRunSnapshot){const cur=document.createElement('div');cur.className='current-run-box';cur.innerHTML=`<div class="current-run-title">今回のSCORE</div><div class="best-main"><strong>${formatScore(currentRunSnapshot.score)}点</strong><small>${formatDate(currentRunSnapshot.savedAt)}</small></div>`;cur.append(addButton('詳細',()=>showRunDetail(currentRunSnapshot,'今回のSCORE','best')));root.append(cur);
+  if(currentRunSnapshot){const cur=document.createElement('div');cur.className='current-run-box';cur.innerHTML=`<div class="current-run-title">今回の得点</div><div class="best-main"><strong>${formatScore(currentRunSnapshot.score)}点</strong><small>${formatDate(currentRunSnapshot.savedAt)}</small></div>`;cur.append(addButton('詳細',()=>showRunDetail(currentRunSnapshot,'今回の得点','best')));root.append(cur);
     const actions=document.createElement('div');actions.className='restored-actions';const save=addButton(isManualSaved(currentRunSnapshot)?'保存済み':'保存',()=>{const r=saveManual(currentRunSnapshot);if(!r.ok){alert(r.message||'保存できませんでした。');}showBestScore();});if(isManualSaved(currentRunSnapshot))save.disabled=true;actions.append(save,addButton(`保存したラン (${safeLoad(MANUAL_STORAGE_KEY).length})`,showSavedRuns),addButton('BEST SCOREリセット',()=>{if(confirm('BEST SCOREだけをリセットしますか？')){safeSave(BEST_STORAGE_KEY,[]);showBestScore();}}));root.append(actions);}
   const note=document.createElement('p');note.className='restored-note';note.textContent='BESTは上位3件を自動保存。保存したランはBESTとは別に最大10件まで保持します。';root.append(note);
 }
@@ -4678,7 +4680,7 @@ function resultRowsFor(setOnly=false){
 function fillResultDetails(rows){$('result-details').replaceChildren(...rows.flatMap(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;return [dt,dd];}));}
 function showSetResult(){
   placeResultAction('set');
-  resultMode='set';$('status').textContent='SET 1 完了';$('result').hidden=false;$('result-heading').textContent='SET RESULT';$('result-score-label').textContent='SET SCORE';$('final-score').textContent=formatScore(session.setScore());$('final-set1').textContent=formatScore(session.setScore());$('final-set2').textContent='—';fillResultDetails([...resultRowsFor(true),['SET 1 合計',formatScore(session.setScore())],...session.results.filter(r=>r.set===1).map(r=>[`STAGE ${r.stage}`,formatScore(r.score.total)])]);appendResultScoreComponents(true);$('replay').textContent='SET 2へ';$('replay').onclick=()=>{$('result').hidden=true;selectSecondSet();};
+  resultMode='set';$('status').textContent='SET 1 完了';$('result').hidden=false;$('result-heading').textContent='SET 1 RESULT';$('result-score-label').textContent='SET SCORE';$('final-score').textContent=formatScore(session.setScore());$('final-set1').textContent=formatScore(session.setScore());$('final-set2').textContent='—';fillResultDetails([...resultRowsFor(true),['SET 1 合計',formatScore(session.setScore())],...session.results.filter(r=>r.set===1).map(r=>[`STAGE ${r.stage}`,formatScore(r.score.total)])]);appendResultScoreComponents(true);$('replay').textContent='SET 2へ';$('replay').onclick=()=>{$('result').hidden=true;selectSecondSet();};
 }
 function showGameSet(){
   placeResultAction('game');
@@ -4698,14 +4700,14 @@ function selectSecondSet(){
   setSelectionInspecting(false);
   for(const b of previewButtons)b.setAttribute('aria-pressed',String(b.dataset.layoutPreview==='selection'));
   $('result').hidden=true;$('normal-selection').hidden=true;$('second-set-selection').hidden=false;$('status').textContent='SET 2 能力選択待ち';
-  $('set-summary').textContent=`SET 1 完了 · SCORE ${formatScore(session.setScore())} · 通常能力5個を引き継ぎます。`;
+  $('set-summary').textContent='';
   $('second-set-choices').replaceChildren(...session.setOffers().map(id=>{const b=document.createElement('button'),name=document.createElement('strong'),desc=document.createElement('span');b.type='button';b.className='choice';b.dataset.ability=id;name.textContent=SET_TEXT[id][0];desc.textContent=SET_TEXT[id][1];b.append(name,desc);b.onclick=()=>confirmChoice($('second-set-choices'),b,()=>{session.beginSet(id);observation.reset();pointer=null;runStage();});return b;}));
 }
 function selectNormal(){
   setSelectionInspecting(false);
   for(const b of previewButtons)b.setAttribute('aria-pressed',String(b.dataset.layoutPreview==='selection'));
   if(session.phase!=='stage-result')return;
-  $('result').hidden=true;$('normal-selection').hidden=false;$('status').textContent='通常能力選択待ち';$('normal-heading').textContent='能力を選択';$('normal-hint').textContent=`STAGE ${session.stage+1} · 得点系1枠＋生態系2枠。選択中は時間が止まります。`;
+  $('result').hidden=true;$('normal-selection').hidden=false;$('status').textContent='通常能力選択待ち';$('normal-heading').textContent='能力を選択';$('normal-hint').textContent=`STAGE ${session.stage+1}`;
   $('normal-choices').replaceChildren(...session.offers().map(id=>{const b=document.createElement('button'),name=document.createElement('strong'),desc=document.createElement('span'),ability=session.engine.NORMAL_ABILITIES[id];
     b.type='button';b.className='choice';b.dataset.ability=id;name.textContent=ability.name;
     desc.textContent=normalChoiceSummary(id);
@@ -4769,11 +4771,11 @@ function addSpecSteps(root,title,intro,steps){
   const sec=addSpecText(root,title,intro),ol=document.createElement('ol');ol.className='spec-steps';for(const text of steps){const li=document.createElement('li');li.textContent=text;ol.append(li);}sec.append(ol);return sec;
 }
 function renderSpec(){
-  const root=$('spec-content'),cfg=base.base,meta=session?.runMeta||{};root.replaceChildren();
+  const root=$('spec-content'),cfg=base.base;root.replaceChildren();
 
   const tabs=document.createElement('div');tabs.className='spec-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','表示内容');
   const panels={};
-  const defs=[['guide','遊び方'],['data','データ'],['dev','開発']];
+  const defs=[['guide','遊び方'],['data','データ'],['dev','内部仕様']];
   const show=(key)=>{
     for(const [id] of defs){
       const btn=tabs.querySelector(`[data-spec-tab="${id}"]`),panel=panels[id],active=id===key;
@@ -4787,47 +4789,55 @@ function renderSpec(){
   }
   root.append(tabs,panels.guide,panels.data,panels.dev);
 
-  const goal=document.createElement('div');goal.className='guide-goal';goal.textContent='能力を選び、生態系を育てて高得点を目指す。';panels.guide.append(goal);
+  const goal=document.createElement('div');goal.className='guide-goal';goal.textContent='個体を直接操作せず、能力選択で生態系の循環を支え、摂食・捕食・繁殖・生存による高得点を目指します。';panels.guide.append(goal);
   const flowTitle=document.createElement('div');flowTitle.className='guide-flow-title';flowTitle.textContent='進め方';panels.guide.append(flowTitle);
   addSpecSteps(panels.guide,'','',[
-    'SET能力を1つ選ぶ。',
-    'STAGEは自動で進む。植物・草食・肉食の数が変化する。',
-    'STAGE 1〜5の終了後、通常能力を3つから1つ選ぶ。',
-    '6 STAGEを2 SET遊ぶと終了。'
+    '各SETの開始時にSET能力を1つ選びます。',
+    'STAGEは自動で進みます。個体数と得点の変化を観察します。',
+    'STAGE 1〜5の終了後、通常能力3択（得点系1・生態系2）から1つ選びます。',
+    '6 STAGEで1 SET終了。2 SET・全12 STAGEの合計得点で結果を確認します。'
   ]);
-  const guideNote=document.createElement('p');guideNote.className='guide-note';guideNote.textContent='SET内の生態系は続く。SET 2は新しい盤面で始まり、能力は引き継ぐ。';panels.guide.append(guideNote);
+  const guideNote=document.createElement('p');guideNote.className='guide-note';guideNote.textContent='SET内では生態系が継続します。SET 2は新しい盤面で始まり、取得済み能力はすべて引き継ぎます。';panels.guide.append(guideNote);
   const mini=document.createElement('div');mini.className='guide-mini-grid';
   const addMini=(title,text)=>{const x=document.createElement('div');x.className='guide-mini';const b=document.createElement('strong'),span=document.createElement('span');b.textContent=title;span.textContent=text;x.append(b,span);mini.append(x);};
-  addMini('得点','植物摂食 / 捕食 / 誕生 / STAGE終了時の生存');
-  addMini('操作','個体をタップ・クリック → HP　能力 → 説明　⏸ / 1× / 4× / 8× → 再生');
+  addMini('得点','植物摂食・捕食・出生・STAGE終了時の生存');
+  addMini('操作','個体をタップ・クリックするとHP、取得済み能力を選ぶと効果を確認できます。再生・停止、1× / 4× / 8×で観察できます。');
+  addMini('生態系','草食は植物、肉食は草食を食べてHPを回復します。最大HPに達すると繁殖し、HPが0以下になると自然死します。');
+  addMini('植物の循環','自然死した個体は死体となり、周囲への植物生成を試みます。摂食・捕食で活動値がたまり、一定量で植物が生成されます。');
+  addMini('能力選択','SET能力は生態系の方向性を変え、通常能力はHP回復・子のHP・植物供給・得点などを強化します。不足している資源や得点の伸びを見て選びます。');
+  addMini('画面の見方','個体数・得点、盤面、活動バー、累計得点グラフ、取得済み能力を確認できます。詳細でSTAGE結果、コピーで分析用CSVを取得できます。');
+  addMini('やり直し','やり直しは同じseed、最初からは新しいseedでSET 1から開始します。');
+  addMini('記録','BEST SCOREは上位3件を自動保存します。保存したランは別枠で最大10件。記録は利用中のブラウザに保存されます。');
   panels.guide.append(mini);
 
   const addDataGroup=(title)=>{const group=document.createElement('section');group.className='data-group';if(title){const h=document.createElement('div');h.className='data-group-title';h.textContent=title;group.append(h);}const grid=document.createElement('div');grid.className='data-card-grid';group.append(grid);panels.data.append(group);return grid;};
   const addDataCard=(grid,title,rows,wide=false)=>{const card=document.createElement('section');card.className='data-card'+(wide?' wide':'');if(title){const h=document.createElement('h3');h.textContent=title;card.append(h);}const dl=document.createElement('dl');dl.className='data-grid';for(const [k,v] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=String(v);dl.append(dt,dd);}card.append(dl);grid.append(card);return card;};
 
   const basic=addDataGroup('基本');
-  addDataCard(basic,'ゲーム',[[ '構成','2 SET × 6 STAGE'],['1 STAGE',`${base.stageSeconds}秒 / ${base.stageSeconds*base.turnsPerSecond} Turn`],['SET 1','28×18 → 33×21'],['SET 2','30×19 → 32×20']]);
+  addDataCard(basic,'ゲーム',[[ '構成','2 SET × 6 STAGE'],['1 STAGE（基準）',`${base.stageSeconds}秒 / ${base.stageSeconds*base.turnsPerSecond} Turn`],['処理速度',`${base.turnsPerSecond} Turn / 秒`],['再生倍率','1× / 4× / 8×'],['SET 1','28×18 → 33×21'],['SET 2','30×19 → 32×20']]);
   addDataCard(basic,'初期個体',[[ 'SET 1','植物66 / 草食6 / 肉食1'],['SET 2','植物75 / 草食7 / 肉食2'],['盤面拡張','各SET STAGE 3終了後']]);
   addDataCard(basic,'草食',[[ '最大 / 初期HP','180 / 90'],['移動','3 Turnごと'],['HP減少',`${cfg.hpDrainEvery} Turnごとに -${cfg.hpDrainAmount}`],['植物摂食','HP +34']]);
   addDataCard(basic,'肉食',[[ '最大 / 初期HP','300 / 150'],['移動','6 Turnごと'],['HP減少',`${cfg.hpDrainEvery} Turnごとに -${cfg.hpDrainAmount}`],['捕食','HP +100']]);
-  addDataCard(basic,'活動',[[ '草食摂食',`+${cfg.activityHerbWeight}`],['肉食捕食',`+${cfg.activityCarnWeight}`],['植物生成',`${cfg.activityPlantThreshold} ptで1`],['繁殖後','親50% / 子50%']]);
-  addDataCard(basic,'植物・死体',[[ '植物寿命',`${cfg.plantLife} Turn`],['再生待ち',`${cfg.plantRegrow} Turn`],['死体寿命',`${cfg.corpseLife} Turn`],['死体→植物',`${cfg.corpseInterval} Turnごと`]]);
+  addDataCard(basic,'活動',[[ '草食摂食',`+${cfg.activityHerbWeight}`],['肉食捕食',`+${cfg.activityCarnWeight}`],['植物生成',`${cfg.activityPlantThreshold} ptで1個`],['繁殖後','親50% / 子50%']]);
+  addDataCard(basic,'植物・死体',[[ '植物の周期（能力取得時）',`${cfg.plantLife} Turnで休眠`],['再生待ち',`${cfg.plantRegrow} Turn`],['死体寿命',`${cfg.corpseLife} Turn`],['死体→植物',`${cfg.corpseInterval} Turnごと・半径${cfg.corpseRadius}`]]);
 
   const scoring=addDataGroup('得点');
-  const scoreCard=addDataCard(scoring,'',[[ '植物摂食',cfg.scoreHerbFeed],['肉食捕食',cfg.scoreCarnPred],['草食誕生',cfg.scoreHerbBirth],['肉食誕生',cfg.scoreCarnBirth],['草食生存',cfg.scoreHerbSurvival],['肉食生存',cfg.scoreCarnSurvival]],true);
-  const f=document.createElement('p');f.className='spec-formula';f.textContent='回数 × 基礎点 × 能力倍率';scoreCard.append(f);
+  const scoreCard=addDataCard(scoring,'',[[ '植物摂食',cfg.scoreHerbFeed],['肉食捕食',cfg.scoreCarnPred],['草食出生',cfg.scoreHerbBirth],['肉食出生',cfg.scoreCarnBirth],['草食生存',cfg.scoreHerbSurvival],['肉食生存',cfg.scoreCarnSurvival]],true);
+  const f=document.createElement('p');f.className='spec-formula';f.textContent='対象回数（生存はSTAGE終了時の個体数）× 基礎点 × 能力倍率。得点能力の重複効果は加算します。';scoreCard.append(f);
 
   const rules=addDataGroup('仕様');
-  addDataCard(rules,'能力',[[ 'SET能力','SET全体'],['通常能力','STAGE間で蓄積'],['同一通常能力','最大3 stack'],['通常3択','得点1 + 生態系2']]);
+  addDataCard(rules,'能力',[[ 'SET能力','取得後は以後のSETも有効'],['通常能力','STAGE間で蓄積'],['同一通常能力','最大3回'],['通常3択','得点系1 + 生態系2']]);
   addDataCard(rules,'進行',[[ 'SET内','生態系継続'],['SET 2','盤面初期化 / 能力継承'],['盤面','上下左右接続']]);
 
   const setSec=document.createElement('section');setSec.className='spec-section';const sh=document.createElement('h3');sh.textContent='SET能力';setSec.append(sh);const sl=document.createElement('div');sl.className='spec-ability-list';for(const [id,[name,desc]] of Object.entries(SET_TEXT)){const x=document.createElement('div');x.className='spec-ability';const strong=document.createElement('strong'),span=document.createElement('span');strong.textContent=name;span.textContent=desc;x.append(strong,span);sl.append(x);}setSec.append(sl);panels.data.append(setSec);
   const normalSec=document.createElement('section');normalSec.className='spec-section';const nh=document.createElement('h3');nh.textContent='通常能力';normalSec.append(nh);const nl=document.createElement('div');nl.className='spec-ability-list';for(const [id,a] of Object.entries(session.engine.NORMAL_ABILITIES)){const x=document.createElement('div');x.className='spec-ability';const strong=document.createElement('strong'),span=document.createElement('span');strong.textContent=a.name;span.textContent=normalAbilityTip(id);x.append(strong,span);nl.append(x);}normalSec.append(nl);panels.data.append(normalSec);
 
-  const process=addDataGroup('処理');
-  addDataCard(process,'',[[ '摂食','草食→植物 / HP回復'],['捕食','肉食→草食 / HP回復'],['繁殖','最大HP到達 / 親・子50%'],['自然死','HP 0 → 死体 → 植物'],['活動','摂食・捕食 → 活動値 → 植物'],['乱数','能力候補 / 生態系を分離'],['保存','BEST 3 / 手動 10 / localStorage']],true);
-
-  addSpecSection(panels.dev,'',[[ 'game',session?.engine.VERSION||'—'],['ruleset',base.experimentId||'—'],['result schema',meta.resultSchemaVersion??'—'],['RNG',meta.rngVersion||'—'],['config hash',meta.configHash||'—'],['seed',seed||'—']]);
+  addSpecText(panels.dev,'1 Turnの処理順序','植物処理 → 草食処理 → 肉食処理 → 死体処理。草食の出生個体は草食処理の後に追加され、そのTurnの肉食処理の対象になります。');
+  addSpecText(panels.dev,'盤面と遷移','上下左右の端がつながるトーラス構造です。各SETのSTAGE 3終了後に既存個体を維持したまま盤面を拡張します。SET 2は新しい盤面で開始し、取得済み能力は保持します。');
+  addSpecText(panels.dev,'再現性','能力候補と生態系の乱数は分離しています。同じseed・能力選択順・ゲーム設定で同じ結果を再現できます。再生速度や停止は論理Turnを変えません。');
+  addSpecText(panels.dev,'記録・分析','コピーは1 STAGEにつき1行のCSVです。seed、バージョン、能力候補・選択履歴、個体数（開始・終了・最小・最大）、絶滅Turn、摂食・捕食、出生・自然死、植物生成、活動値、得点内訳・累計得点などを記録します。');
+  addSpecText(panels.dev,'保存','BEST SCORE上位3件と手動保存10件はブラウザのlocalStorageに保持します。保存領域の制約や削除によって記録が消える場合があります。');
+  addSpecSection(panels.dev,'バージョン',[[ 'ゲーム',session.engine.VERSION],['ルール',base.experimentId],['結果スキーマ',session.runMeta.resultSchemaVersion],['RNG',session.runMeta.rngVersion],['設定ハッシュ',session.runMeta.configHash]]);
 }
 function toggleSpec(open){const o=$('spec-overlay');o.hidden=!open;if(open){renderSpec();$('spec-close').focus();}else $('spec-open').focus();}
 function renderGraphDetails(){
