@@ -328,3 +328,17 @@ GitHub復旧後、完成時main 9419f980e8718145c2402fc867338acda8f839dc とDriv
 検証: Chromium 390×844、1280×900で開始と選択を確認。固定seed v1r-individual-363|run:1、各提示の先頭能力を選択する12 STAGE通しはGitHub旧版、Drive旧版、統合版とも4,171点。JavaScript実行エラー0。統合版では模擬保存環境でBEST自動保存、新記録表示、詳細内訳、および旧GitHub形式の読取を確認。
 未検証: iPhone Safari＋itch iframeのlocalStorage永続性。ブラウザの制約があるため別件とする。
 実装commit: 04dcdfd971ccfcbf9c1acddff10688856d83ad54。
+
+## 21. 文言・表記・ゲーム情報の再照合（2026-12-16）
+
+ユーザー指定により得点系能力名は「得点アップ」で確定し、その他の軽微な表記判断は委任。旧GitHub完成版・Drive復元版・統合版を比較し、ゲームルールを変えず表示と説明を整理した。
+
+- SET ABILITY / NORMAL ABILITY と「能力を選択」は復元版の構成を維持。説明を簡潔にし、SET 2の能力継承と選択時のSET/STAGE情報は残した。
+- 得点能力5種を旧GitHubの名称に戻し、効果説明は具体的な対象・数値・取得上限を明示。その他の能力の効果数値・能力IDは維持。
+- SET/STAGEの大文字、出生、得点の用語を揃え、英語の主要見出しは維持。SET 1 RESULTと今回の得点の表記を整理。
+- 復元版の3タブを維持しながら旧GitHub版の目的・生態系の循環・能力選択・操作・記録・処理順序・再現性・CSV説明を復元。開発タブは内部仕様とし、現在seedの表示を除去。固定仕様だけを掲載。
+- 植物の周期は能力取得時のみ有効である旨、基礎得点の計算方法、種子散布範囲等を明記。
+
+検証: Chromium（390×844、1280×900）。同じseed・能力選択順の12 STAGE完走で修正前と修正後の各STAGEの個体数・イベント・得点が一致（4,171点）。3情報タブの表示、未定義値なし、横方向のはみ出しなし、JavaScript実行エラー0。保存は模擬localStorageを使用し、実機Safari/itchでの保存継続は未検証。
+
+実装commit: c3ae93b4736c0eabd44bba4d296081e3398c3731。Drive EcologicaLite_v1R.html とGitHub index.htmlの内容一致を確認。
