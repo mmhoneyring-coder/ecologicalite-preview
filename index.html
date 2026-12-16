@@ -2686,6 +2686,75 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
   .selection-return{position:absolute!important;left:50%!important;bottom:max(14px,env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;z-index:2!important;white-space:nowrap!important}
 }
 </style>
+
+<style id="mobile-phase1-20261216">
+/* Phase 1: mobile information hierarchy, no simulation changes. */
+.mobile-only{display:none!important}
+#quit-dialog{width:min(92vw,350px);max-height:90dvh;overflow:auto;padding:16px;border:1px solid #526a83;border-radius:13px;background:#101a27;color:#edf4fb}
+#quit-dialog::backdrop{background:rgba(3,8,13,.84)}
+#quit-dialog h2{font-size:18px;margin:0 0 6px}#quit-dialog p{font-size:13px;color:var(--muted);margin:0 0 14px}
+#quit-dialog button{width:100%;min-height:44px;margin:4px 0;font-size:15px}#quit-dialog button small{font-size:12px;color:var(--muted);margin-left:6px}
+.effect-value{font-weight:inherit}
+@media (orientation:portrait) and (max-width:700px){
+  #viewport-fit-root{align-items:safe center!important;overflow-y:auto!important;overflow-x:hidden!important;padding: max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))!important}
+  #viewport-fit-root>.app{width:100%!important;max-width:480px!important;height:auto!important;min-height:0!important;padding:4px 2px!important;zoom:1!important}
+  .top{align-items:center!important;gap:6px!important;min-height:40px}
+  .top .brand-button{margin-left:auto!important;transform:none!important;padding:8px 0!important}
+  #mobile-quit{display:block!important;order:2;flex:0 0 auto;min-height:44px;padding:0 8px;font-size:12px;border-radius:8px;background:#17263a;color:#c5d3e4;border-color:#40566f}
+  .cards{margin-bottom:6px!important}
+  .board-shell{padding:4px!important}
+  .board{border-radius:8px!important}
+  .speed-row{gap:5px!important;padding-top:3px!important}
+  .playback-compact,.playback-compact button{height:44px!important;min-height:44px!important}
+  .playback-compact button{font-size:18px!important}.playback-compact button:last-child{font-size:14px!important}
+  .animal-hp-bar{height:6px!important}.hp-compact{min-height:44px!important}
+  .below.compact-below{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:6px!important}
+  .below.compact-below>.lower-right{grid-template-rows:1fr!important}
+  .below.compact-below>.lower-right>.bottom-runtime-actions{display:none!important}
+  .below.compact-below>.graph-panel,.below.compact-below>.lower-right>.abilities-panel{height:auto!important;min-height:154px!important;padding:7px!important}
+  .graph-panel .graph-actions{display:none!important}
+  .graph-preview-wrap{flex:1;display:flex;align-items:center;min-height:100px!important}
+  #score-graph.graph{width:100%!important;height:auto!important;min-height:100px!important;max-height:none!important}
+  #mobile-graph-open{display:block!important;position:absolute;inset:0;z-index:2;background:transparent;border:0;border-radius:6px;padding:0}
+  #mobile-graph-open::after{content:'↗';position:absolute;right:0;top:0;color:#9dafc2;font-size:16px}
+  .mobile-owned-heading{display:flex!important;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#cbd7e4;margin-bottom:5px;gap:3px}
+  .mobile-owned-heading span{color:var(--muted);font-size:10px;font-weight:400;white-space:nowrap}
+  #owned-abilities.ability-columns{height:auto!important;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-flow:row!important;grid-auto-rows:minmax(22px,auto)!important;gap:4px!important;align-content:start!important}
+  #owned-abilities[data-compact="two"].ability-columns{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #owned-abilities .ability-slot{font-size:11px!important;line-height:1.25!important;padding:4px 3px!important;min-height:24px!important;overflow:visible!important;flex-wrap:wrap;gap:2px}
+  #owned-abilities .owned-count{color:#e8f0f7;font-size:11px;white-space:nowrap}
+  .mobile-owned-empty{font-size:12px;color:var(--muted);padding:5px;text-align:center}
+  .graph-detail-overlay{position:fixed!important;inset:0!important;z-index:180!important;padding:12px!important;background:rgba(3,8,13,.84)!important;border-radius:0!important}
+  .graph-detail-card{width:min(100%,420px)!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;background:#101a27!important;padding:14px!important;font-size:13px}
+  .graph-detail-head{background:#101a27!important}.graph-detail-head strong{font-size:16px!important}.graph-detail-head button{min-width:44px!important;min-height:44px!important;font-size:18px!important}
+  .stage-detail-grid,.stage-detail-grid dt,.stage-detail-grid dd,.stage-detail-title,.stage-detail-title strong,.stage-detail-title span,.graph-detail-note{font-size:12px!important;line-height:1.45!important}
+  .stage-detail-grid{margin:6px 0!important;gap:4px 6px!important}.stage-detail-grid dd{white-space:normal!important;overflow-wrap:anywhere}.stage-detail-item{padding:8px!important}
+  #mobile-copy-results{display:block!important;min-height:44px;width:100%;margin-top:10px;font-size:13px}
+  .ability-overlay .overlay-inner{width:min(100%,420px)!important;max-height:calc(100dvh - 28px)!important;padding:14px!important}
+  .ability-overlay .choice{min-height:80px!important;padding:12px!important}
+  .ability-overlay .choice strong{font-size:17px!important;line-height:1.3!important;margin-bottom:6px!important}
+  .ability-overlay .choice span{font-size:14px!important;line-height:1.5!important}
+  .ability-overlay .choice .desktop-choice-summary{display:none!important}
+  .ability-overlay .choice .mobile-effect,.ability-overlay .choice .mobile-stack{display:block!important}
+  .ability-overlay .choice .mobile-stack{font-size:12px!important;margin-top:6px;color:#b8ccdf!important}
+  .mobile-effect b,.choice .effect-value{font-weight:800;color:inherit}
+  .mobile-effect b{color:#b6e4d3}
+  .ability-overlay.is-inspecting{z-index:160!important}
+  @media (max-width:350px){
+    .cards>.card .ico{width:17px!important;height:17px!important;left:4px!important}
+    .cards>.card .num{font-size:17px!important;right:4px!important}
+    .cards>.card.score .label{font-size:7px!important;left:4px!important}
+    .below.compact-below>.graph-panel,.below.compact-below>.lower-right>.abilities-panel{min-height:138px!important;padding:6px!important}
+    #owned-abilities .ability-slot{font-size:10px!important;min-height:22px!important;padding:2px 2px!important;line-height:1.15!important;gap:1px!important}
+    #owned-abilities .owned-count{font-size:9px!important}
+    #owned-abilities.ability-columns{gap:3px!important;grid-auto-rows:minmax(22px,auto)!important}
+    .top{min-height:36px!important}.cards{margin-top:2px!important;margin-bottom:4px!important}.board-shell{padding:3px!important}
+    .below.compact-below>.graph-panel,.below.compact-below>.lower-right>.abilities-panel{min-height:126px!important}
+    .ability-overlay .choice{padding:10px!important;min-height:72px!important}
+    .ability-overlay .choice strong{font-size:16px!important}
+  }
+}
+</style>
 </head>
 <body>
 <!-- Integrated functional shell based on the finalized mobile + provisional PC layout. -->
@@ -2694,7 +2763,7 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
   <div class="pc-headrow">
     <div class="top">
       <div id="stage-badge" class="stage" aria-label="現在のSETとSTAGE"><span id="set-badge">SET 1 / 2</span><strong>STAGE <b id="stage-current" class="stage-current">01</b><small class="stage-total">/ 06</small></strong></div>
-      <button id="spec-open" type="button" class="brand brand-button" aria-haspopup="dialog">EcologicaLite</button>
+      <button id="spec-open" type="button" class="brand brand-button" aria-haspopup="dialog">EcologicaLite</button><button id="mobile-quit" class="mobile-only" type="button" aria-haspopup="dialog">やめる</button>
     </div>
     <section class="cards" aria-label="現在の生態系">
       <div class="card plant" aria-label="植物"><i class="ico" aria-hidden="true"></i><div id="p" class="num">0</div></div>
@@ -2742,13 +2811,13 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
   <section class="below compact-below">
     <div id="score-panel" class="panel graph-panel">
       <div class="panelhead"><strong id="score-graph-heading">SET 1 · 累計得点</strong><span id="graph-stage-count">0 / 6</span></div>
-      <div class="graph-preview-wrap"><svg id="score-graph" class="graph" viewBox="0 0 390 210" aria-label="得点グラフ"></svg>
-      <div id="graph-detail-overlay" class="graph-detail-overlay" hidden><div class="graph-detail-card"><div class="graph-detail-head"><strong>STAGE詳細</strong><button id="graph-detail-close" type="button" aria-label="詳細を閉じる">×</button></div><div id="graph-detail-content" class="graph-detail-content"></div></div></div></div>
+      <div class="graph-preview-wrap"><button id="mobile-graph-open" class="mobile-only" type="button" aria-label="STAGE詳細を開く" aria-haspopup="dialog"></button><svg id="score-graph" class="graph" viewBox="0 0 390 210" aria-label="得点グラフ"></svg>
+      <div id="graph-detail-overlay" class="graph-detail-overlay" hidden><div class="graph-detail-card"><div class="graph-detail-head"><strong>STAGE詳細</strong><button id="graph-detail-close" type="button" aria-label="詳細を閉じる">×</button></div><div id="graph-detail-content" class="graph-detail-content"></div><button id="mobile-copy-results" class="mobile-only" type="button">CSVコピー</button></div></div></div>
       <div class="graph-actions"><button id="graph-detail" type="button" class="graph-detail">詳細</button><button id="copy-results" type="button">コピー</button></div>
       <details id="stage-score-details" class="score-details"><summary>STAGE別 <span>⌄</span></summary><table class="stage-score-table"><caption>STAGEごとの得点</caption><thead><tr><th>STAGE</th><th>得点</th><th>累計</th><th>状態</th></tr></thead><tbody id="stage-score-rows"></tbody></table><p class="hint">STAGE終了時に生存点を加算します。</p></details>
     </div>
     <div class="lower-right">
-      <div class="panel abilities-panel"><div id="owned-abilities" class="ability-columns" aria-label="取得能力"></div></div>
+      <div class="panel abilities-panel"><div class="mobile-only mobile-owned-heading">取得能力 <span id="mobile-owned-count">0 / 12</span></div><div id="owned-abilities" class="ability-columns" aria-label="取得能力"></div></div>
       <div class="bottom-runtime-actions" aria-label="ゲームのやり直し"><button id="back" type="button">やり直し</button><button id="new-run" type="button">最初から</button></div>
     </div>
   </section>
@@ -2764,6 +2833,7 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
   <p id="owned" class="runtime-hidden"></p>
   <pre id="diagnostic" class="runtime-hidden"></pre>
 </main></div>
+<dialog id="quit-dialog" aria-labelledby="quit-title"><form method="dialog"><h2 id="quit-title">ゲームをやめる</h2><p>どちらも現在の進行を終了します。</p><button type="button" id="quit-retry">やり直し <small>同じseed</small></button><button type="button" id="quit-new">最初から <small>新しいseed</small></button><button value="cancel" autofocus>キャンセル</button></form></dialog>
 <script id="v1r-runtime">
 const V1R=(()=>{
 const V1R={};
@@ -4458,7 +4528,8 @@ function normalChoiceSummary(id){
 }
 function renderOwned(d){
   const root=$('owned-abilities');if(!root)return;
-  const signature=JSON.stringify([d.setRewards,session.history.map(h=>[h.set,h.stage,h.id])]);
+  const mobile=matchMedia('(orientation:portrait) and (max-width:700px)').matches;
+  const signature=JSON.stringify([mobile,d.setRewards,session.history.map(h=>[h.set,h.stage,h.id])]);
   if(root.dataset.signature===signature)return;
   root.dataset.signature=signature;root.replaceChildren();
   const acquired=[];
@@ -4470,11 +4541,22 @@ function renderOwned(d){
       acquired.push({kind:'normal',id:h.id,name,tip:normalAbilityTip(h.id)});
     }
   }
-  for(let i=0;i<12;i++){
-    const item=acquired[i],slot=document.createElement('div');
+  $('mobile-owned-count').textContent=`${acquired.length} / 12`;
+  let display=acquired;
+  if(mobile){
+    const grouped=new Map();
+    for(const item of acquired){const entry=grouped.get(item.id);if(entry)entry.count++;else grouped.set(item.id,{...item,count:1});}
+    display=[...grouped.values()];
+    root.dataset.compact=display.length>4?'two':'one';
+    if(!display.length){const empty=document.createElement('div');empty.className='mobile-owned-empty';empty.textContent='未取得';root.append(empty);}
+  }else delete root.dataset.compact;
+  for(let i=0;i<(mobile?display.length:12);i++){
+    const item=display[i],slot=document.createElement('div');
     slot.className='ability-slot'+(item?` ability-item ${item.kind}-slot`:' empty');
     slot.textContent=item?.name||'—';
-    if(item){slot.tabIndex=0;slot.dataset.tip=item.tip;slot.setAttribute('role','button');slot.setAttribute('aria-label',`${item.name}の効果を表示`);}
+    if(mobile&&item){const short={N_FEED_SCORE:'摂食得点↑',N_BIRTH_SCORE:'繁殖得点↑',N_SURV_SCORE:'生存得点↑',N_HERB_SCORE:'草食得点↑',N_CARN_SCORE:'肉食得点↑',N_HERB_GAIN:'草食回復+2',N_CARN_GAIN:'肉食回復+10',N_HERB_CHILD:'草食子HP+10',N_CARN_CHILD:'肉食子HP+15',N_ACTIVITY_PLANTS:'活動pt−1',N_BURST_PLANTS:'植物投入+12',N_BURST_HERBS:'草食投入+3',S_CARN_HIGH_HP_SENSE:'肉食獲物察知',S_EATEN_PLANT_DORMANCY:'被食植物再生'};slot.textContent=short[item.id]||item.name;}
+    if(mobile&&item?.count>1){const count=document.createElement('b');count.className='owned-count';count.textContent=`×${item.count}`;slot.append(count);}
+    if(item){slot.tabIndex=0;slot.dataset.tip=mobile?item.name+'：'+item.tip:item.tip;slot.setAttribute('role','button');slot.setAttribute('aria-label',`${item.name}の効果を表示`);}
     else slot.tabIndex=-1;
     root.append(slot);
   }
@@ -4551,7 +4633,7 @@ function paint(){
   $('score-panel').hidden=false;
   paintScoreGraph($('score-graph'),$('stage-score-rows'),$('score-graph-heading'),d);if(!$('graph-detail-overlay').hidden)renderGraphDetails();
   $('owned').textContent=Object.entries(d.normalStacks).map(([id,n])=>`${session.engine.NORMAL_ABILITIES[id].name} ×${n}`).join(' ／ ')||'通常能力：未取得';renderOwned(d);
-  $('copy-results').disabled=session.results.length===0;
+  $('copy-results').disabled=$('mobile-copy-results').disabled=session.results.length===0;
   $('diagnostic').textContent=JSON.stringify(d,null,2);
 }
 function confirmChoice(container,button,action){
@@ -4696,12 +4778,16 @@ function finish(){
 function frame(now){if(paused||!clock)return;if(clock.advance(now))paint();if(session.done){paint();paused=false;finish();return;}raf=requestAnimationFrame(frame);}
 function runStage(){setSelectionInspecting(false);paused=false;if($('best-overlay'))$('best-overlay').hidden=true;for(const b of previewButtons)b.setAttribute('aria-pressed',String(b.dataset.layoutPreview==='game'));clock=new FixedClock(session,performance.now(),speed);$('normal-selection').hidden=true;$('second-set-selection').hidden=true;$('result').hidden=true;$('active').hidden=false;$('status').textContent=`SET ${session.set} STAGE ${session.stage} 観測中`;$('ability-name').textContent=session.state.setRewards.map(id=>SET_TEXT[id][0]).join(' ＋ ');$('ability-description').textContent=session.state.setRewards.map(id=>SET_TEXT[id][1]).join(' / ');paint();raf=requestAnimationFrame(frame);}
 function start(ability){cancelAnimationFrame(raf);observation.reset();pointer=null;selected=ability;session=createRunSession(api,base,seed,ability);$('selection').hidden=true;$('back').hidden=false;runStage();}
+function setChoiceDescription(el,text){
+  const parts=text.split(/([＋+]?\d+(?:\.\d+)?(?:%|秒| Turn|体)|半径\d+)/g);
+  for(let i=0;i<parts.length;i++){if(i%2){const b=document.createElement('b');b.className='effect-value';b.textContent=parts[i];el.append(b);}else el.append(document.createTextNode(parts[i]));}
+}
 function selectSecondSet(){
   setSelectionInspecting(false);
   for(const b of previewButtons)b.setAttribute('aria-pressed',String(b.dataset.layoutPreview==='selection'));
   $('result').hidden=true;$('normal-selection').hidden=true;$('second-set-selection').hidden=false;$('status').textContent='SET 2 能力選択待ち';
   $('set-summary').textContent='';
-  $('second-set-choices').replaceChildren(...session.setOffers().map(id=>{const b=document.createElement('button'),name=document.createElement('strong'),desc=document.createElement('span');b.type='button';b.className='choice';b.dataset.ability=id;name.textContent=SET_TEXT[id][0];desc.textContent=SET_TEXT[id][1];b.append(name,desc);b.onclick=()=>confirmChoice($('second-set-choices'),b,()=>{session.beginSet(id);observation.reset();pointer=null;runStage();});return b;}));
+  $('second-set-choices').replaceChildren(...session.setOffers().map(id=>{const b=document.createElement('button'),name=document.createElement('strong'),desc=document.createElement('span');b.type='button';b.className='choice';b.dataset.ability=id;name.textContent=SET_TEXT[id][0];setChoiceDescription(desc,SET_TEXT[id][1]);b.append(name,desc);b.onclick=()=>confirmChoice($('second-set-choices'),b,()=>{session.beginSet(id);observation.reset();pointer=null;runStage();});return b;}));
 }
 function selectNormal(){
   setSelectionInspecting(false);
@@ -4710,19 +4796,26 @@ function selectNormal(){
   $('result').hidden=true;$('normal-selection').hidden=false;$('status').textContent='通常能力選択待ち';$('normal-heading').textContent='能力を選択';$('normal-hint').textContent=`STAGE ${session.stage+1}`;
   $('normal-choices').replaceChildren(...session.offers().map(id=>{const b=document.createElement('button'),name=document.createElement('strong'),desc=document.createElement('span'),ability=session.engine.NORMAL_ABILITIES[id];
     b.type='button';b.className='choice';b.dataset.ability=id;name.textContent=ability.name;
-    desc.textContent=normalChoiceSummary(id);
-    const explain=document.createElement('span');explain.className='choice-explain';
+    desc.textContent=normalChoiceSummary(id);desc.className='desktop-choice-summary';
+    const explain=document.createElement('span');explain.className='choice-explain desktop-choice-summary';
     if(ability.kind==='childBonus')explain.textContent='繁殖した子の初期HPが増えます。';
     else if(ability.kind==='config')explain.textContent=id==='N_CARN_GAIN'?'捕食によるHP回復を強化します。':'植物を食べた際のHP回復を強化します。';
     else if(ability.kind==='activityThreshold')explain.textContent='活動値による植物生成が早くなります。';
     else if(ability.kind==='oneShot')explain.textContent='取得した時点で1回だけ追加されます。';
-    b.append(name,desc,explain);b.onclick=()=>confirmChoice($('normal-choices'),b,()=>{session.beginNext(id);pointer=null;runStage();});return b;}));
+    const effect=document.createElement('span');effect.className='mobile-only mobile-effect';
+    const tip=normalAbilityTip(id).replace(/最大\d+回。$/,'').replace(/（1回の取得につき）。$/,'（1回につき）');
+    const parts=tip.split(/([+＋−-]\s*\d+(?:\.\d+)?%?|\d+(?:\.\d+)?(?:体|個))/g);
+    for(let i=0;i<parts.length;i++){if(i%2){const n=document.createElement('b');n.textContent=parts[i];effect.append(n);}else effect.append(document.createTextNode(parts[i]));}
+    const stack=document.createElement('span');stack.className='mobile-only mobile-stack';const cap=session.engine.values.normalStackCap,after=(session.state.normalStacks[id]||0)+1;
+    stack.textContent=`取得後 ${after}/${cap} `;
+    const marks=document.createElement('b');marks.setAttribute('aria-hidden','true');marks.textContent='●'.repeat(after)+'○'.repeat(Math.max(0,cap-after));stack.append(marks);
+    b.append(name,desc,explain,effect,stack);b.onclick=()=>confirmChoice($('normal-choices'),b,()=>{session.beginNext(id);pointer=null;runStage();});return b;}));
 }
 function choose(){
   setSelectionInspecting(false);
   cancelAnimationFrame(raf);observation.reset();pointer=null;clock=null;seed=$('seed').value.trim()||DEFAULT_SEED;$('seed').value=seed;selected=null;session=createRunSession(api,base,seed);
   if($('best-overlay'))$('best-overlay').hidden=true;resultMode='';currentRunSnapshot=null;currentBestOutcome=null;$('selection').hidden=false;$('normal-selection').hidden=true;$('second-set-selection').hidden=true;$('active').hidden=true;$('result').hidden=true;$('back').hidden=true;$('status').textContent='能力選択待ち';$('score-label').textContent='SCORE · SET 1';
-  $('choices').replaceChildren(...offerAbilities(createEngine,base.values,seed).map(id=>{const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.ability=id;b.setAttribute('aria-label',SET_TEXT[id][0]+'を選んで開始');const name=document.createElement('strong'),desc=document.createElement('span'),go=document.createElement('em');name.textContent=SET_TEXT[id][0];desc.textContent=SET_TEXT[id][1];go.textContent='この能力で始める →';b.append(name,desc,go);b.onclick=()=>confirmChoice($('choices'),b,()=>start(id));return b;}));paint();
+  $('choices').replaceChildren(...offerAbilities(createEngine,base.values,seed).map(id=>{const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.ability=id;b.setAttribute('aria-label',SET_TEXT[id][0]+'を選んで開始');const name=document.createElement('strong'),desc=document.createElement('span'),go=document.createElement('em');name.textContent=SET_TEXT[id][0];setChoiceDescription(desc,SET_TEXT[id][1]);go.textContent='この能力で始める →';b.append(name,desc,go);b.onclick=()=>confirmChoice($('choices'),b,()=>start(id));return b;}));paint();
 }
 function createNewSeed(){
   const a=new Uint32Array(2);if(globalThis.crypto?.getRandomValues)globalThis.crypto.getRandomValues(a);else{a[0]=(Math.random()*0xffffffff)>>>0;a[1]=(Math.random()*0xffffffff)>>>0;}
@@ -4871,12 +4964,13 @@ function renderGraphDetails(){
   const note=document.createElement('p');note.className='graph-detail-note';note.textContent='表示は現在のSETのSTAGE別実数値。より細かな得点内訳や能力診断は内部記録／CSVに保持しています。';root.replaceChildren(list,note);
 }
 function toggleGraphDetails(force){const o=$('graph-detail-overlay');const open=force??o.hidden;o.hidden=!open;if(open)renderGraphDetails();$('graph-detail').setAttribute('aria-pressed',String(open));}
-async function copyResults(){
+async function copyResults(event){
+  const button=event?.currentTarget||$('copy-results');
   if(!session||!session.results.length)return;
   const text=session.exportCsv();let copied=false;
   try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}}catch(_error){}
   if(!copied){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{copied=document.execCommand('copy');}catch(_error){}ta.remove();}
-  const b=$('copy-results');if(b){const old=b.textContent;b.textContent=copied?'コピー済み':'コピー失敗';setTimeout(()=>{b.textContent=old;},1200);}
+  const b=button;if(b){const old=b.textContent;b.textContent=copied?'コピー済み':'コピー失敗';setTimeout(()=>{b.textContent=old;},1200);}
 }
 
 // Visual-only restoration from the final GitHub implementation.
@@ -4954,8 +5048,13 @@ try {base=await loadConfig();images=await loadImages(assetSources);document.quer
   });
   $('play-toggle').onclick=()=>setPaused(!paused);
   $('speed-cycle').onclick=cycleSpeed;
-  $('unpin').onclick=()=>{observation.reset();paint();};$('copy-results').onclick=copyResults;$('graph-detail').onclick=()=>toggleGraphDetails();$('graph-detail-close').onclick=()=>toggleGraphDetails(false);$('spec-open').onclick=()=>toggleSpec(true);$('spec-close').onclick=()=>toggleSpec(false);window.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('best-overlay')&&!$('best-overlay').hidden)$('best-overlay').hidden=true;else if(!$('spec-overlay').hidden)toggleSpec(false);else if(!$('graph-detail-overlay').hidden)toggleGraphDetails(false);}});window.addEventListener('blur',()=>{pointer=null;if(session)observe();});
+  $('unpin').onclick=()=>{observation.reset();paint();};$('copy-results').onclick=copyResults;$('mobile-copy-results').onclick=copyResults;$('mobile-graph-open').onclick=()=>toggleGraphDetails(true);$('graph-detail').onclick=()=>toggleGraphDetails();$('graph-detail-close').onclick=()=>toggleGraphDetails(false);$('spec-open').onclick=()=>toggleSpec(true);$('spec-close').onclick=()=>toggleSpec(false);window.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('best-overlay')&&!$('best-overlay').hidden)$('best-overlay').hidden=true;else if(!$('spec-overlay').hidden)toggleSpec(false);else if(!$('graph-detail-overlay').hidden)toggleGraphDetails(false);}});window.addEventListener('blur',()=>{pointer=null;if(session)observe();});
   $('seed-form').onsubmit=e=>{e.preventDefault();choose();};
+  const quit=$('quit-dialog');let quitResume=false;
+  $('mobile-quit').onclick=()=>{quitResume=Boolean(clock&&!paused&&!session.done);if(quitResume)setPaused(true);quit.showModal();};
+  quit.addEventListener('close',()=>{if(quitResume)setPaused(false);quitResume=false;});
+  const quitRestart=(fresh)=>{quitResume=false;quit.close();if(fresh)$('seed').value=createNewSeed();choose();};
+  $('quit-retry').onclick=()=>quitRestart(false);$('quit-new').onclick=()=>quitRestart(true);
   $('back').onclick=()=>{if(selected!==null&&!window.confirm('同じseedでSET 1からやり直しますか？'))return;choose();};
   $('new-run').onclick=()=>{if(selected!==null&&!window.confirm('新しいseedで最初から始めますか？'))return;$('seed').value=createNewSeed();choose();};
   window.addEventListener('resize',()=>{if(session)paint();});
@@ -4977,6 +5076,9 @@ try {base=await loadConfig();images=await loadImages(assetSources);document.quer
       app.style.removeProperty('width');
       app.style.removeProperty('height');
       app.style.setProperty('zoom','1');
+      if(window.matchMedia('(orientation:portrait) and (max-width:700px)').matches){
+        root.dataset.fitScale='1';root.dataset.naturalSize=`${app.offsetWidth}x${app.offsetHeight}`;root.dataset.availableSize=`${root.clientWidth}x${root.clientHeight}`;return;
+      }
       const rs=getComputedStyle(root);
       const px=v=>Number.parseFloat(v)||0;
       const availW=Math.max(1,root.clientWidth-px(rs.paddingLeft)-px(rs.paddingRight));
