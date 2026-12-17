@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>EcologicaLite v1R</title>
+<link rel="stylesheet" href="style.css">
+<!-- Historical v1R release metadata. For current build instructions see README.md. -->
+<script type="application/json" id="v1r-release">{
+  "format": "v1r-standalone-ui-1",
+  "sourceFileSHA256": {
+    "runner/ability_screen/core.js": "03d3e25a3f81aa8061e05c32c819502030acd93634dbe6e734dd39e5be5dd314",
+    "runner/ability_screen/run.js": "105c73078d0b08a68b8ac9c1952f910f4f496120fa97aa99b576e44bc12348e5",
+    "runner/ability_screen/config.default.json": "df6bd7d427d66b2b725d485ba4b9ace5964bcfb575cafab829b600da8a21d6fc",
+    "browser/stage1/server.js": "df1289dc326d1f1f6879462d24963b83b7b6ad7ed16b69a7ff24f24bacd46f67",
+    "browser/stage1/build-standalone.js": "de3d5c878eeacf9bc3ea0e39828b7c05eff016bc12bcadf1294a119652883dd1",
+    "browser/stage1/session.mjs": "3681fd4c3f6f97a2666ce2f7a9d8add58bda37acd04430ef8b75d0259e0c47b7",
+    "browser/stage1/set1-session.mjs": "889a57d14e95ad163071d81ae586081d5960de36578606dff100431df5e33821",
+    "browser/stage1/renderer.mjs": "e9035be332ff8e3389ba7d2099ce02b54e44f3191ab26704046728a0d9786e7f",
+    "browser/stage1/score-view.mjs": "b66560935d7d8c8d5f97e52d97859c36242cb52c7740d0cd64f6cfd8358aea3a",
+    "browser/stage1/pointer-input.mjs": "7f7c193887bfd57d720793cfb5c1fc7e561abdfa159eed819c8aebbf6650fefc",
+    "browser/stage1/app.mjs": "7ef24ba5e6b47be02eb56433b38eba012beb13fc21170eb51026412797d4665d",
+    "browser/stage1/index.html": "7e46645c4b249d93f73d9a3d99b0a4a6363f3f813b22a4adaa1487ca063a821e",
+    "browser/stage1/style.css": "8384ec8e51f678191e5092177c5e6956e1466d17696ebbc7e49e1ff8b9981e34"
+  },
+  "assetSHA256": {
+    "plant.png": "6ed487caf50ae137971d86d6fd86bd2a32ae0f15a8c05d40c3e9e0a872d92156",
+    "herbivore.png": "2e29f866035e05e807022e9307c46a26a3496d7c6aa479651ce1181907743553",
+    "carnivore.png": "fc59978eba72f98fc478a42b3a296a643f85d9f106c383360416cdc5d06e4ea1"
+  },
+  "configSHA256": "d3b8a87c00cef06f0bc351d9f0d7a3abc4041380180015275cf1667d8e21f915",
+  "sourceTreeSHA256": "3c178174645371d233f7d84d7c3c0cab7799833e347d12639ec4476109cb8a75",
+  "rebuild": "node browser/stage1/build-standalone.js",
+  "check": "node browser/stage1/standalone-test.mjs",
+  "runtimeNetwork": false
+}</script>
+</head>
+<body>
+<!-- Integrated functional shell based on the finalized mobile + provisional PC layout. -->
+<div id="viewport-fit-root"><main class="app">
+  <div id="error" role="alert" hidden></div>
+  <div class="pc-headrow">
+    <div class="top">
+      <div id="stage-badge" class="stage" aria-label="現在のSETとSTAGE"><span id="set-badge">SET 1 / 2</span><strong>STAGE <b id="stage-current" class="stage-current">01</b><small class="stage-total">/ 06</small></strong></div>
+      <button id="spec-open" type="button" class="brand brand-button" aria-haspopup="dialog">EcologicaLite</button><button id="mobile-quit" class="mobile-only" type="button" aria-haspopup="dialog">やめる</button>
+    </div>
+    <section class="cards" aria-label="現在の生態系">
+      <div class="card plant" aria-label="植物"><i class="ico" aria-hidden="true"></i><div id="p" class="num">0</div></div>
+      <div class="card herb" aria-label="草食"><i class="ico" aria-hidden="true"></i><div id="h" class="num">0</div></div>
+      <div class="card carn" aria-label="肉食"><i class="ico" aria-hidden="true"></i><div id="c" class="num">0</div></div>
+      <div class="card score"><div id="score-label" class="label">SCORE · SET 1</div><div id="score" class="num">0</div></div>
+    </section>
+  </div>
+
+  <section class="board-shell" aria-label="生態系の盤面">
+    <div class="board">
+      <canvas id="field" aria-label="植物・草食・肉食の現在の配置。タップまたはクリックで個体を選択"></canvas>
+      <div class="activity" aria-label="植物生成までの活動値">
+        <small id="activity-max" class="activity-max">12</small>
+        <div id="activity-meter" class="meter" role="meter" aria-valuemin="0"><i id="activity-fill"></i></div>
+        <small id="activity-current" class="activity-current">0</small>
+        <small id="activity-value"></small>
+      </div>
+      <div class="overlay ability-overlay" aria-live="polite">
+        <div class="overlay-inner">
+          <section id="selection">
+            <div class="overlay-stage">SET ABILITY</div><h2>能力を選択</h2><p class="hint">SET 1</p>
+            <form id="seed-form"><label for="seed">World seed</label><div class="seed-row"><input id="seed" value="v1r-individual-363|run:1" maxlength="200" required spellcheck="false"><button type="submit">3択を表示</button></div></form>
+            <div id="choices" class="choices" aria-label="SET能力の3択"></div>
+          </section>
+          <section id="normal-selection" hidden>
+            <div class="overlay-stage">NORMAL ABILITY</div><h2 id="normal-heading">能力を選択</h2><p id="normal-hint" class="hint">STAGE 2</p><div id="normal-choices" class="choices" aria-label="通常能力の3択"></div>
+          </section>
+          <section id="second-set-selection" hidden>
+            <div class="overlay-stage">SET ABILITY</div><h2>能力を選択</h2><p id="set-summary" class="hint" hidden></p><p class="hint">SET 2 · 取得済み能力は引き継ぎます。</p><div id="second-set-choices" class="choices" aria-label="2個目のSET能力の3択"></div>
+          </section>
+        </div>
+        <button id="selection-return" class="selection-return" type="button" hidden>選択に戻る</button>
+      </div>
+    </div>
+
+    <div class="timeblock"><progress id="progress" class="bar" value="0" max="100" aria-label="現在STAGEの進行"></progress><div class="control-meta"><div id="time" class="time">0.0 / 25.0秒</div></div></div>
+    <div class="speed-row">
+      <div class="speed-wrap"><div class="speed-head">再生</div><div class="playback-compact" role="group" aria-label="再生操作"><button id="play-toggle" type="button" aria-label="一時停止">⏸</button><button id="speed-cycle" type="button" aria-label="再生速度 1倍">1×</button></div></div>
+      <div class="hp-wrap"><div class="hp-head">選択中の個体</div><div id="animal-hp" class="hp-compact"><strong id="animal-id"><i id="animal-species" class="hp-species none-icon" aria-hidden="true"></i>—</strong><em id="animal-hp-values">—</em><button id="unpin" type="button" aria-label="個体の選択を解除" hidden></button><div class="animal-hp-bar" aria-hidden="true"><i id="animal-hp-fill"></i></div></div></div>
+    </div>
+    <div class="runtime-hidden" aria-hidden="true"><span id="map-size">28 × 18</span><span id="status">準備中</span><span id="turn">T0 / 100</span><span id="playback-rate">4T / 秒 · 1x</span><span id="set-turn"></span></div>
+  </section>
+
+  <section class="below compact-below">
+    <div id="score-panel" class="panel graph-panel">
+      <div class="panelhead"><strong id="score-graph-heading">SET 1 · 累計得点</strong><span id="graph-stage-count">0 / 6</span></div>
+      <div class="graph-preview-wrap"><button id="mobile-graph-open" class="mobile-only" type="button" aria-label="STAGE詳細を開く" aria-haspopup="dialog"></button><svg id="score-graph" class="graph" viewBox="0 0 390 210" aria-label="得点グラフ"></svg>
+      <div id="graph-detail-overlay" class="graph-detail-overlay" hidden><div class="graph-detail-card"><div class="graph-detail-head"><strong>STAGE詳細</strong><button id="graph-detail-close" type="button" aria-label="詳細を閉じる">×</button></div><div id="graph-detail-content" class="graph-detail-content"></div><button id="mobile-copy-results" class="mobile-only" type="button">CSVコピー</button></div></div></div>
+      <div class="graph-actions"><button id="graph-detail" type="button" class="graph-detail">詳細</button><button id="copy-results" type="button">コピー</button></div>
+      <details id="stage-score-details" class="score-details"><summary>STAGE別 <span>⌄</span></summary><table class="stage-score-table"><caption>STAGEごとの得点</caption><thead><tr><th>STAGE</th><th>得点</th><th>累計</th><th>状態</th></tr></thead><tbody id="stage-score-rows"></tbody></table><p class="hint">STAGE終了時に生存点を加算します。</p></details>
+    </div>
+    <div class="lower-right">
+      <div class="panel abilities-panel"><div class="mobile-only mobile-owned-heading">取得能力 <span id="mobile-owned-count">0 / 12</span></div><div id="owned-abilities" class="ability-columns" aria-label="取得能力"></div></div>
+      <div class="bottom-runtime-actions" aria-label="ゲームのやり直し"><button id="back" type="button">やり直し</button><button id="new-run" type="button">最初から</button></div>
+    </div>
+  </section>
+
+  <div id="spec-overlay" class="spec-overlay" role="dialog" aria-modal="true" aria-labelledby="spec-title" hidden><div class="spec-card"><div class="spec-head"><div><small>GUIDE / DATA / SPEC</small><h2 id="spec-title">EcologicaLite</h2></div><button id="spec-close" type="button" aria-label="情報を閉じる">×</button></div><div id="spec-content" class="spec-content"></div></div></div>
+
+  <section id="active" class="runtime-hidden"><h2 id="ability-name"></h2><p id="ability-description"></p></section>
+  <section id="result" class="legacy-result-panel restored-result-overlay" hidden>
+    <div class="restored-result-card"><p id="result-eyebrow" class="runtime-hidden"></p><h2 id="result-heading"></h2><div class="result-score"><span id="result-score-label"></span><strong id="final-score"></strong></div>
+    <div class="final-set-scores"><div><span>SET 1</span><strong id="final-set1"></strong></div><div><span>SET 2</span><strong id="final-set2"></strong></div></div>
+    <details><summary>結果詳細</summary><dl id="result-details"></dl></details><button id="replay" type="button" class="primary">次へ</button></div>
+  </section>
+  <p id="owned" class="runtime-hidden"></p>
+  <pre id="diagnostic" class="runtime-hidden"></pre>
+</main></div>
+<dialog id="quit-dialog" aria-labelledby="quit-title"><form method="dialog"><h2 id="quit-title">ゲームをやめる</h2><p>どちらも現在の進行を終了します。</p><button type="button" id="quit-retry">やり直し <small>同じseed</small></button><button type="button" id="quit-new">最初から <small>新しいseed</small></button><button value="cancel" autofocus>キャンセル</button></form></dialog>
+<script id="v1r-runtime" src="game.js"></script>
+<script src="assets.js"></script>
+<script id="v1r-ui" src="ui.js"></script>
+</body>
+</html>
