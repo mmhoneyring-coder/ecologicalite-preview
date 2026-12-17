@@ -1,0 +1,25 @@
+name: EcologicaLite regression checks
+on:
+  push:
+    branches: [verify/ecologica-split-20261217]
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - name: Verify build and stage previous versions
+        run: |
+          node tools/build.mjs --check
+          mkdir -p reference split
+          git show 4c403ef17cb20b080e8ed4de8463ebc253d2e179:index.html > reference/index.html
+          git show "$(git rev-list --reverse 4c403ef17cb20b080e8ed4de8463ebc253d2e179..HEAD | head -1):index.html" > split/index.html
+      - name: Compare layouts and play through both sets
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.55.0
+          node tools/regression.cjs reference/index.html split/index.html src/index.html index.html
